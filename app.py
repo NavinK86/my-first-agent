@@ -93,7 +93,7 @@ def run_agent(history, max_steps=8):
             tools=TOOLS,
             messages=history,
         )
-        history.append({"role": "assistant", "content": [b.model_dump() for b in resp.content]})
+        history.append({"role": "assistant", "content": [b.model_dump(exclude_none=True) for b in resp.content]})
 
         if resp.stop_reason != "tool_use":
             return "".join(b.text for b in resp.content if b.type == "text")
@@ -122,8 +122,16 @@ if prompt := st.chat_input("Ask your coach anything..."):
     st.session_state.chat.append(("user", prompt))
     st.session_state.history.append({"role": "user", "content": prompt})
 
+    saved_length = len(st.session_state.history) - 1  # to undo this turn if it fails
     with st.chat_message("assistant"):
-        with st.spinner("Thinking..."):
-            answer = run_agent(st.session_state.history)
+        try:
+            with st.spinner("Thinking..."):
+                answer = run_agent(st.session_state.history)
+        except anthropic.APIStatusError as e:
+            # Undo the failed turn so the conversation isn't left broken
+            del st.session_state.history[saved_length:]
+            st.session_state.chat.pop()
+            st.error(f"Claude couldn't answer (error {e.status_code}): {e.message}")
+            st.stop()
         st.write(answer)
     st.session_state.chat.append(("assistant", answer))
