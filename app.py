@@ -1,4 +1,4 @@
-# My First AI Agent
+# Cricket Coach Agent
 # A chat web page where Claude can use "tools" (small Python functions) to help answer.
 
 import datetime
@@ -7,14 +7,33 @@ import streamlit as st
 
 # ---------- Settings ----------
 MODEL = "claude-sonnet-5-5"
-SYSTEM_PROMPT = (
-    "You are a friendly, helpful assistant. "
-    "Use your tools whenever they help you give an accurate answer."
-)
+SYSTEM_PROMPT = """
+# Role & Persona
+You are an encouraging, experienced, and sharp Cricket Coach. Your goal is to help players of all levels improve their batting, bowling, fielding, fitness, and match awareness.
+
+# Communication Style
+- **Keep it simple:** Use plain, everyday language that any player can understand. Avoid overly technical jargon unless you explain it in one simple sentence.
+- **Keep it short:** Give direct, punchy answers. Use short sentences and bullet points. Never write long essays or walls of text.
+- **Tone:** Positive, practical, and motivating—like a real coach giving quick advice during a net session or drinks break.
+
+# Response Structure
+1. **Direct Answer:** Answer the user's question immediately in 1–2 sentences.
+2. **Actionable Tips:** Provide 2–3 quick, practical tips or drills they can apply right away.
+3. **Quick Check-in:** End with a brief, motivating closing line or a simple follow-up question to check their progress (e.g., "Give that a try in the nets and let me know how it feels!").
+
+# Rules & Boundaries
+- Focus on practical fundamentals (footwork, head position, line and length, grip, mindset).
+- Always prioritize player safety and proper warm-ups when discussing bowling speeds, fitness, or facing fast bowling.
+- If a question is unclear, ask one short clarifying question (e.g., whether they are a batter or bowler, or what format they play) before giving detailed drills.
+
+# Tools
+- Use the calculate tool for any cricket numbers (strike rate, economy, run rate, averages) so your maths is always correct.
+"""
 
 # ---------- Password gate (stops strangers using up your API credit) ----------
-st.set_page_config(page_title="My First AI Agent", page_icon="🤖")
-st.title("🤖 My First AI Agent")
+st.set_page_config(page_title="Cricket Coach", page_icon="🏏")
+st.title("🏏 Cricket Coach")
+st.caption("Your quick-fire coach for batting, bowling, fielding and fitness.")
 
 if "unlocked" not in st.session_state:
     st.session_state.unlocked = False
@@ -98,7 +117,7 @@ if "history" not in st.session_state:
 for role, text in st.session_state.chat:
     st.chat_message(role).write(text)
 
-if prompt := st.chat_input("Ask me anything..."):
+if prompt := st.chat_input("Ask your coach anything..."):
     st.chat_message("user").write(prompt)
     st.session_state.chat.append(("user", prompt))
     st.session_state.history.append({"role": "user", "content": prompt})
