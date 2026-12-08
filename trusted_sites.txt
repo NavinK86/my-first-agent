@@ -1,0 +1,19 @@
+# Websites your Cricket Coach is allowed to read.
+# One website per line. Subdomains are included (e.g. "bbc.co.uk" also allows "www.bbc.co.uk").
+# Add your club's site and your favourite cricket shops below. Lines starting with # are ignored.
+
+# Cricket organisations and laws
+ecb.co.uk
+lords.org
+icc-cricket.com
+play-cricket.com
+
+# News and reference
+espncricinfo.com
+bbc.co.uk
+wikipedia.org
+
+# Equipment makers
+kookaburra.biz
+gray-nicolls.co.uk
+gm-cricket.com
