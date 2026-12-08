@@ -2,6 +2,8 @@
 # A chat web page where Claude can use "tools" (small Python functions) to help answer.
 
 import datetime
+import json
+from pathlib import Path
 import anthropic
 import streamlit as st
 
@@ -27,6 +29,8 @@ You are an encouraging, experienced, and sharp Cricket Coach. Your goal is to he
 - If a question is unclear, ask one short clarifying question (e.g., whether they are a batter or bowler, or what format they play) before giving detailed drills.
 
 # Tools
+- Before recommending drills, use the find_drills tool to search the club drill library, and recommend drills from it when they fit. Mention the drill by name.
+- If no library drill fits, you may suggest your own, but keep it safe and simple.
 - Use the calculate tool for any cricket numbers (strike rate, economy, run rate, averages) so your maths is always correct.
 """
 
@@ -65,7 +69,53 @@ TOOLS = [
             "required": ["expression"],
         },
     },
+    {
+        "name": "find_drills",
+        "description": (
+            "Search the club drill library. Returns matching drills with how to do them "
+            "and coaching points. Use before recommending any drill."
+        ),
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "skill": {
+                    "type": "string",
+                    "enum": ["batting", "bowling", "fielding", "fitness", "match awareness", "any"],
+                    "description": "Which skill area to search.",
+                },
+                "level": {
+                    "type": "string",
+                    "enum": ["beginner", "intermediate", "advanced", "any"],
+                },
+                "keyword": {
+                    "type": "string",
+                    "description": "Optional word to search for, e.g. 'yorker', 'catching', 'nerves'.",
+                },
+            },
+            "required": ["skill"],
+        },
+    },
 ]
+
+# The drill library lives in drills.json - edit that file on GitHub to add your own drills
+DRILLS = json.loads((Path(__file__).parent / "drills.json").read_text(encoding="utf-8"))
+
+
+def find_drills(skill="any", level="any", keyword=""):
+    results = []
+    for d in DRILLS:
+        if skill not in ("any", "", None) and d["skill"] != skill:
+            continue
+        if level not in ("any", "", None) and d["level"] != level:
+            continue
+        if keyword:
+            text = " ".join(str(v) for v in d.values()).lower()
+            if not any(w in text for w in keyword.lower().split()):
+                continue
+        results.append(d)
+    if not results:
+        return "No matching drills in the library."
+    return json.dumps(results[:5], ensure_ascii=False)
 
 
 def run_tool(name, args):
@@ -79,6 +129,8 @@ def run_tool(name, args):
             return str(eval(expr))
         except Exception as e:
             return f"Error: {e}"
+    if name == "find_drills":
+        return find_drills(args.get("skill", "any"), args.get("level", "any"), args.get("keyword", ""))
     return f"Unknown tool: {name}"
 
 

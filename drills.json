@@ -1,0 +1,164 @@
+[
+  {
+    "name": "Gate Closer (Bat-Pad Gap Drill)",
+    "skill": "batting",
+    "level": "beginner",
+    "focus": "defence, playing straight, getting bowled through the gate",
+    "equipment": "bat, soft balls, a feeder",
+    "how": "Feeder underarm-throws balls on a good length at off stump. Batter plays a forward defence, aiming to get front pad and bat close together with the bat face angled down. 3 sets of 10.",
+    "coaching_points": "Head over the ball, front foot to the pitch of the ball, bat comes down straight next to the pad."
+  },
+  {
+    "name": "Step and Drive",
+    "skill": "batting",
+    "level": "beginner",
+    "focus": "front-foot driving, footwork, timing",
+    "equipment": "bat, balls, a feeder, two cones",
+    "how": "Place two cones as a 'V' in front of the bowler's end. Feeder drops balls on a full length. Batter steps to the ball and drives through the V along the ground. 3 sets of 8.",
+    "coaching_points": "Lead with the head and front shoulder, finish high, keep the ball along the ground."
+  },
+  {
+    "name": "Leave Judgement",
+    "skill": "batting",
+    "level": "intermediate",
+    "focus": "off-stump awareness, shot selection, leaving the ball",
+    "equipment": "bat, balls, stumps, a bowler or bowling machine",
+    "how": "Bowler mixes balls on off stump with balls well outside off. Batter defends anything at the stumps and confidently leaves (bat high, inside the line) anything outside. Score 1 point per correct decision out of 20.",
+    "coaching_points": "Know where your off stump is, stay still at the crease, make the leave a decision not a flinch."
+  },
+  {
+    "name": "Rotate the Strike",
+    "skill": "batting",
+    "level": "intermediate",
+    "focus": "running between wickets, soft hands, finding gaps",
+    "equipment": "bat, balls, cones for fielders, a partner batter",
+    "how": "Set out 4-5 cone 'fielders'. Bowler bowls an over; batters must score a single off every ball by playing with soft hands into gaps and running hard. Swap after each over.",
+    "coaching_points": "Call early and loudly (yes / no / wait), run the first one hard, ground your bat when turning."
+  },
+  {
+    "name": "Short Ball Sway and Duck",
+    "skill": "batting",
+    "level": "advanced",
+    "focus": "facing fast or short bowling safely, evasion",
+    "equipment": "full protective kit including helmet, tennis balls, a feeder",
+    "how": "Wearing a helmet, feeder throws tennis balls at chest/head height from 10-12 metres. Batter watches the ball and either sways inside the line or ducks under it, eyes never leaving the ball. Progress slowly to harder balls only with a qualified coach.",
+    "coaching_points": "Always wear a helmet. Watch the ball out of the hand, don't turn your back, start with soft balls."
+  },
+  {
+    "name": "Target Mat Line and Length",
+    "skill": "bowling",
+    "level": "beginner",
+    "focus": "accuracy, line and length, consistency",
+    "equipment": "balls, stumps, a target mat or towel",
+    "how": "Place a towel on a good length just outside off stump. Bowl 3 overs aiming to hit the towel. Count hits out of 18 and try to beat your score each session.",
+    "coaching_points": "Pick your target before you run in, keep your head steady and eyes on the target through delivery."
+  },
+  {
+    "name": "Walk-Through Bowling",
+    "skill": "bowling",
+    "level": "beginner",
+    "focus": "action, rhythm, alignment",
+    "equipment": "balls, stumps",
+    "how": "Instead of a full run-up, take 3 walking steps then bowl. Focus on a smooth action with your front arm pulling down and your body following through towards the target. 3 sets of 6.",
+    "coaching_points": "Front arm high then pull it down, chest and hips aim at the target, follow through past the crease."
+  },
+  {
+    "name": "Run-Up Rhythm Markers",
+    "skill": "bowling",
+    "level": "intermediate",
+    "focus": "consistent run-up, no-balls, rhythm",
+    "equipment": "balls, stumps, a tape measure or cones",
+    "how": "Measure and mark your run-up start with a cone. Bowl 2 overs; a partner watches your front foot and notes any no-balls or stutters. Adjust your mark until 12 balls in a row land behind the line.",
+    "coaching_points": "Same number of steps every time, build speed gradually, stay relaxed at the crease."
+  },
+  {
+    "name": "Yorker Shoe Target",
+    "skill": "bowling",
+    "level": "intermediate",
+    "focus": "death bowling, yorkers, full length",
+    "equipment": "balls, stumps, an old shoe or cone at the batting crease",
+    "how": "Place a shoe at the base of the stumps. Bowl 2 overs aiming to hit the shoe. Count hits and near-misses (within a bat's width).",
+    "coaching_points": "Focus on the base of the stumps, keep the wrist firm, don't sacrifice action for pace."
+  },
+  {
+    "name": "Spinner's Revolutions",
+    "skill": "bowling",
+    "level": "beginner",
+    "focus": "spin bowling, grip, getting revs on the ball",
+    "equipment": "balls, a partner",
+    "how": "Stand 5 metres from a partner and flick the ball to them using only your fingers (off-spin) or wrist (leg-spin), trying to make it spin hard in the air. Then bowl from a short run-up, aiming to drift and dip. 3 sets of 10.",
+    "coaching_points": "Grip with the seam across the fingers, spin hard first and worry about accuracy second, keep the action relaxed."
+  },
+  {
+    "name": "Pick Up and Throw",
+    "skill": "fielding",
+    "level": "beginner",
+    "focus": "ground fielding, clean pick-up, quick release",
+    "equipment": "balls, one stump or cone as target",
+    "how": "Partner rolls balls to your side. Attack the ball, pick it up cleanly beside your throwing-side foot, and throw at the stump from 10 metres. 3 sets of 10, alternating sides.",
+    "coaching_points": "Move towards the ball, get low, eyes on the ball until it's in your hands, then pick your target."
+  },
+  {
+    "name": "High Catch Ladder",
+    "skill": "fielding",
+    "level": "intermediate",
+    "focus": "high catches, calling, confidence under the ball",
+    "equipment": "balls (start with tennis balls), a partner",
+    "how": "Partner throws or hits catches, starting low and getting higher each round. Call 'mine!' loudly, get under the ball early and catch with hands near your eyes, fingers up. 5 rounds of 5.",
+    "coaching_points": "Call early, move first then stop still, soft hands and give with the ball."
+  },
+  {
+    "name": "Slip Reaction Catches",
+    "skill": "fielding",
+    "level": "advanced",
+    "focus": "slip catching, reactions, close catching",
+    "equipment": "balls, a bat, a feeder",
+    "how": "Feeder edges throw-downs off a bat towards 2-3 fielders in a slip cordon 6-8 metres away. Fielders stay low and react. Start with tennis balls and move to cricket balls only when confident.",
+    "coaching_points": "Weight on the balls of your feet, hands relaxed and ready, watch the bat not the feeder."
+  },
+  {
+    "name": "Dynamic Warm-Up (8 minutes)",
+    "skill": "fitness",
+    "level": "beginner",
+    "focus": "warm-up, injury prevention, before nets or matches",
+    "equipment": "space to jog",
+    "how": "2 minutes light jogging; then 10 each of leg swings, walking lunges, arm circles, hip openers and high knees; finish with 3 x 20m build-up sprints at 50%, 70% and 90% effort.",
+    "coaching_points": "Do this before every session, especially before bowling fast. Never stretch cold muscles hard."
+  },
+  {
+    "name": "Between-Wickets Sprint Shuttles",
+    "skill": "fitness",
+    "level": "intermediate",
+    "focus": "speed, running between wickets, match fitness",
+    "equipment": "two markers 20 metres apart (a pitch length), a bat",
+    "how": "Carrying a bat, sprint a run of 1, 2 or 3 between the markers, grounding the bat at each turn. Rest 30 seconds. Do 6-8 reps. Warm up first.",
+    "coaching_points": "Turn low and quick, slide the bat in, look for the ball as you turn."
+  },
+  {
+    "name": "Bowler's Core and Back Circuit",
+    "skill": "fitness",
+    "level": "intermediate",
+    "focus": "core strength, protecting the back, fast bowling durability",
+    "equipment": "a mat",
+    "how": "3 rounds of: 30-second plank, 10 bird-dogs each side, 12 glute bridges, 20-second side plank each side. Rest 1 minute between rounds.",
+    "coaching_points": "Quality over speed, keep your back neutral. Fast bowlers under 18 should follow ECB bowling workload guidance."
+  },
+  {
+    "name": "Pressure Over Simulation",
+    "skill": "match awareness",
+    "level": "intermediate",
+    "focus": "decision-making under pressure, game scenarios, mindset",
+    "equipment": "nets or a pitch, a bowler and batter, a scorer",
+    "how": "Set a scenario, e.g. 'need 10 off the last over'. Play it out with field cones set. Batter and bowler each say their plan before the over, then review what worked afterwards.",
+    "coaching_points": "Have a plan for every ball, breathe between deliveries, focus on the next ball not the scoreboard."
+  },
+  {
+    "name": "Reset Routine",
+    "skill": "match awareness",
+    "level": "beginner",
+    "focus": "concentration, nerves, mindset, staying calm",
+    "equipment": "none",
+    "how": "Build a 10-second routine between balls: walk towards square leg, take a deep breath, tap the bat twice, say a cue word (e.g. 'watch'), then take guard. Practise it every ball in the nets until it's automatic.",
+    "coaching_points": "Switch off between balls, switch on as the bowler runs in, same routine every time."
+  }
+]
