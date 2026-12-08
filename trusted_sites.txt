@@ -17,3 +17,6 @@ wikipedia.org
 kookaburra.biz
 gray-nicolls.co.uk
 gm-cricket.com
+
+# Shopping sites
+sportsdirect.com
