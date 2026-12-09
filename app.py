@@ -3,7 +3,11 @@
 # functions) and remembers each player between visits using a database.
 
 import datetime
+import hashlib
+import hmac
 import json
+import re
+import secrets as pysecrets
 import ssl
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlparse
@@ -18,6 +22,7 @@ import streamlit as st
 MODEL = "claude-sonnet-5-5"
 KEEP_MESSAGES = 30   # how much recent chat to remember per player
 MAX_NOTES = 50       # most notes the coach keeps per player
+DAILY_LIMIT = int(st.secrets.get("DAILY_LIMIT", 30))  # questions per player per day
 SYSTEM_PROMPT = """
 # Role & Persona
 You are an encouraging, experienced, and sharp Cricket Coach. Your goal is to help players of all levels improve their batting, bowling, fielding, fitness, and match awareness.
@@ -85,8 +90,74 @@ def setup_database():
         " history TEXT NOT NULL DEFAULT '[]',"
         " updated_at TIMESTAMPTZ NOT NULL DEFAULT now())"
     )
+    con.run(
+        "CREATE TABLE IF NOT EXISTS accounts ("
+        " username TEXT PRIMARY KEY,"
+        " password_hash TEXT NOT NULL,"
+        " salt TEXT NOT NULL,"
+        " created_at TIMESTAMPTZ NOT NULL DEFAULT now())"
+    )
+    con.run(
+        "CREATE TABLE IF NOT EXISTS usage ("
+        " username TEXT NOT NULL,"
+        " day DATE NOT NULL,"
+        " questions INTEGER NOT NULL DEFAULT 0,"
+        " PRIMARY KEY (username, day))"
+    )
     con.close()
     return True
+
+
+# ---------- Accounts: players create their own login ----------
+def hash_password(password, salt):
+    """Scramble a password so it can be checked but never read back."""
+    return hashlib.scrypt(password.encode(), salt=bytes.fromhex(salt), n=2**14, r=8, p=1).hex()
+
+
+def legacy_players():
+    """Players you set up by hand in Streamlit Secrets still work."""
+    return {k.lower(): str(v) for k, v in st.secrets.get("players", {}).items()}
+
+
+def create_account(username, password):
+    """Returns None if it worked, or a message explaining the problem."""
+    con = db()
+    taken = con.run("SELECT 1 FROM accounts WHERE username = :u", u=username)
+    if taken or username in legacy_players():
+        con.close()
+        return "That name is already taken. Try adding a number or your surname."
+    salt = pysecrets.token_hex(16)
+    con.run("INSERT INTO accounts (username, password_hash, salt) VALUES (:u, :h, :s)",
+            u=username, h=hash_password(password, salt), s=salt)
+    con.close()
+    return None
+
+
+def check_login(username, password):
+    con = db()
+    rows = con.run("SELECT password_hash, salt FROM accounts WHERE username = :u", u=username)
+    con.close()
+    if rows:
+        return hmac.compare_digest(rows[0][0], hash_password(password, rows[0][1]))
+    legacy = legacy_players()
+    return username in legacy and hmac.compare_digest(legacy[username], password.strip())
+
+
+def questions_today(username):
+    con = db()
+    rows = con.run("SELECT questions FROM usage WHERE username = :u AND day = CURRENT_DATE", u=username)
+    con.close()
+    return rows[0][0] if rows else 0
+
+
+def count_question(username):
+    con = db()
+    con.run(
+        "INSERT INTO usage (username, day, questions) VALUES (:u, CURRENT_DATE, 1) "
+        "ON CONFLICT (username, day) DO UPDATE SET questions = usage.questions + 1",
+        u=username,
+    )
+    con.close()
 
 
 def load_player(username):
@@ -149,22 +220,68 @@ def visible_chat(history):
 
 setup_database()
 
-# ---------- Login: each player has their own name and PIN (set in Streamlit Secrets) ----------
+# ---------- Login and sign-up ----------
+def log_in(username):
+    st.session_state.player = username
+    notes, history = load_player(username)
+    st.session_state.notes, st.session_state.history = notes, strip_old_thinking(history)
+    st.rerun()
+
+
 if "player" not in st.session_state:
-    with st.form("login"):
-        name = st.text_input("Your name")
-        pin = st.text_input("PIN", type="password")
-        submitted = st.form_submit_button("Log in")
-    if submitted:
-        key = name.strip().lower()
-        players = st.secrets["players"]
-        if key in players and str(players[key]) == pin.strip():
-            st.session_state.player = key
-            notes, history = load_player(key)
-            st.session_state.notes, st.session_state.history = notes, strip_old_thinking(history)
-            st.rerun()
-        else:
-            st.error("Name or PIN not recognised. Ask your coach for your login.")
+    login_tab, signup_tab = st.tabs(["Log in", "Create an account"])
+
+    with login_tab:
+        with st.form("login"):
+            name = st.text_input("Username")
+            password = st.text_input("Password", type="password")
+            submitted = st.form_submit_button("Log in")
+        if submitted:
+            attempts = st.session_state.get("failed_logins", 0)
+            if attempts >= 5:
+                st.error("Too many tries. Close this page and come back later.")
+            elif check_login(name.strip().lower(), password):
+                st.session_state.failed_logins = 0
+                log_in(name.strip().lower())
+            else:
+                st.session_state.failed_logins = attempts + 1
+                st.error("Username or password not recognised.")
+        st.caption("Forgotten your password? Ask your coach to reset it.")
+
+    with signup_tab:
+        with st.form("signup"):
+            new_name = st.text_input("Choose a username", help="3–20 letters or numbers, e.g. sanjay or priya_k")
+            new_pw = st.text_input("Choose a password", type="password", help="At least 8 characters")
+            new_pw2 = st.text_input("Type your password again", type="password")
+            code = st.text_input("Club sign-up code", help="Your coach or club will give you this")
+            age_ok = st.checkbox("I'm 13 or over, or my parent or guardian has agreed to me using this app")
+            st.caption(
+                "The coach saves notes about your cricket and your recent chats so it can help you over time. "
+                "You can delete them any time with 'Forget everything about me'. "
+                "Please don't share personal details like your address or medical records."
+            )
+            created = st.form_submit_button("Create account")
+        if created:
+            username = new_name.strip().lower()
+            signup_code = str(st.secrets.get("SIGNUP_CODE", ""))
+            if not signup_code:
+                st.error("Sign-ups are closed at the moment.")
+            elif not hmac.compare_digest(code.strip(), signup_code):
+                st.error("That sign-up code isn't right. Check with your coach.")
+            elif not re.fullmatch(r"[a-z0-9_.-]{3,20}", username):
+                st.error("Usernames need 3–20 letters or numbers (you can also use _ . or -), no spaces.")
+            elif len(new_pw) < 8:
+                st.error("Your password needs at least 8 characters.")
+            elif new_pw != new_pw2:
+                st.error("The two passwords don't match.")
+            elif not age_ok:
+                st.error("Please tick the box to confirm you're 13 or over, or have a parent's agreement.")
+            else:
+                problem = create_account(username, new_pw)
+                if problem:
+                    st.error(problem)
+                else:
+                    log_in(username)
     st.stop()
 
 player = st.session_state.player
@@ -404,6 +521,13 @@ for role, text in visible_chat(st.session_state.history):
 
 if prompt := st.chat_input("Ask your coach anything..."):
     st.chat_message("user").write(prompt)
+    if questions_today(player) >= DAILY_LIMIT:
+        st.chat_message("assistant").write(
+            f"Great work today! You've reached today's limit of {DAILY_LIMIT} questions. "
+            "Head to the nets, try those drills, and come back tomorrow."
+        )
+        st.stop()
+    count_question(player)
     saved_length = len(st.session_state.history)  # to undo this turn if it fails
     st.session_state.history.append({"role": "user", "content": prompt})
 
